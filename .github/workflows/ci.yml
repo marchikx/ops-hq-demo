@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  schedule:
+    - cron: "3 6 * * 1"
+  workflow_dispatch:
 
 jobs:
   verify:
