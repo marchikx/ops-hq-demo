@@ -11,12 +11,12 @@ const siteUrl =
 export const metadata: Metadata = {
   title: "Ops HQ Demo — press a button, watch a money-path failure",
   description:
-    "Interactive hire proof: fail a webhook, accept a payment safely, or block an LLM call — real library code in the browser.",
+    "Interactive console: fail a webhook, accept a payment safely, or block an LLM call — real library code in the browser.",
   metadataBase: new URL(siteUrl),
   openGraph: {
     title: "Ops HQ Demo",
     description:
-      "For hirers: press button 1–3 and read a plain-English result. Sample seed KPIs only.",
+      "Press button 1–3 and read a plain-English result.",
     url: siteUrl,
     siteName: "Ops HQ Demo",
     type: "website",

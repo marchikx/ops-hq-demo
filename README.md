@@ -1,11 +1,11 @@
-# Ops HQ Demo — interactive proof for hirers
+# Ops HQ Demo — interactive failure console
 
 [![CI](https://github.com/marchikx/ops-hq-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/marchikx/ops-hq-demo/actions/workflows/ci.yml)
 
 **Live:** https://marchikx.github.io/ops-hq-demo/  
 **Hirer guide:** [FOR_HIRERS.md](./FOR_HIRERS.md)
 
-Not a product SaaS. A portfolio console that answers: “can this person show a money-path failure without a slide deck?”
+A console that runs three money-path failures end to end, in the browser.
 
 Press three buttons in the browser:
 
@@ -13,7 +13,7 @@ Press three buttons in the browser:
 2. Accept a payment → 202 then worker apply  
 3. Block an LLM call → budget deny  
 
-Those buttons import **webhook-relay**, **stripe-payments-ledger**, and **llm-guardrails** from GitHub (not mocks-only). KPI cards are seed JSON — labeled as such.
+Those buttons import **webhook-relay**, **stripe-payments-ledger**, and **llm-guardrails** from GitHub.
 
 ```bash
 npm install

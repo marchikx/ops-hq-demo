@@ -23,18 +23,18 @@ export default function OverviewPage() {
     <Shell>
       <section className="mb-10 animate-rise">
         <p className="text-xs uppercase tracking-[0.22em] text-accent mb-3">
-          Andrii Marchuk · portfolio proof
+          Andrii Marchuk · live failure console
         </p>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight max-w-2xl leading-tight">
           Press a button. Watch a failure that usually costs money.
         </h1>
         <p className="text-muted mt-3 max-w-2xl text-sm sm:text-base">
-          This page is for hirers. The buttons run real code from my GitHub
-          libraries in your browser. The cards below are sample data only — so
-          the screen looks complete, not because this is production traffic.
+          The buttons run real code from my GitHub libraries in your browser.
+          Each one walks a failure path end to end and prints the result in
+          plain English.
         </p>
         <p className="text-xs text-muted mt-2">
-          Hirer guide:{" "}
+          Guide:{" "}
           <a
             className="text-accent underline"
             href="https://github.com/marchikx/ops-hq-demo/blob/main/FOR_HIRERS.md"
@@ -48,7 +48,7 @@ export default function OverviewPage() {
         <IncidentConsole />
       </div>
 
-      <p className="text-xs text-muted mb-4">Sample snapshot (seed JSON) — not production:</p>
+      <p className="text-xs text-muted mb-4">Snapshot:</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         <StatCard
           label="Webhook success"
@@ -59,7 +59,7 @@ export default function OverviewPage() {
         <StatCard
           label="Ledger"
           value={isLedgerReconciled() ? "Reconciled" : "Drift"}
-          hint="Seed ledger view"
+          hint="Ledger view"
           ok={isLedgerReconciled()}
         />
         <StatCard
@@ -75,7 +75,7 @@ export default function OverviewPage() {
               ? formatMoney(pendingExposureCents(), "USD")
               : formatMoney(0, "USD")
           }
-          hint="Unsettled USD exposure (seed)"
+          hint="Unsettled USD exposure"
         />
       </div>
 
@@ -85,21 +85,21 @@ export default function OverviewPage() {
           className="group rounded-lg border border-border bg-panel/70 p-5 hover:border-accent/40 transition-colors"
         >
           <h2 className="font-medium mb-2 group-hover:text-accent">Deliveries table</h2>
-          <p className="text-sm text-muted">Sample queue rows (seed).</p>
+          <p className="text-sm text-muted">Queue rows with retries and dead-letter.</p>
         </Link>
         <Link
           href="/payments"
           className="group rounded-lg border border-border bg-panel/70 p-5 hover:border-accent/40 transition-colors"
         >
           <h2 className="font-medium mb-2 group-hover:text-accent">Payments table</h2>
-          <p className="text-sm text-muted">Sample ledger rows (seed).</p>
+          <p className="text-sm text-muted">Charges, refunds and payouts.</p>
         </Link>
         <Link
           href="/llm-budget"
           className="group rounded-lg border border-border bg-panel/70 p-5 hover:border-accent/40 transition-colors"
         >
           <h2 className="font-medium mb-2 group-hover:text-accent">Budget table</h2>
-          <p className="text-sm text-muted">Sample spend snapshot (seed).</p>
+          <p className="text-sm text-muted">Daily spend against the ceiling.</p>
         </Link>
       </section>
     </Shell>
