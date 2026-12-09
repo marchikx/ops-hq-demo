@@ -13,7 +13,7 @@ export default function DeliveriesPage() {
   return (
     <Shell title="Webhook outbox">
       <p className="text-sm text-muted mb-6">
-        Mock outbox mirroring an async relay: 202 accept → worker → retries → DLQ.
+        Outbox for an async relay: 202 accept → worker → retries → DLQ.
       </p>
       <div className="flex flex-wrap gap-3 mb-8 text-sm font-mono text-muted">
         {Object.entries(counts).map(([k, v]) => (

@@ -14,7 +14,7 @@ export default function PaymentsPage() {
   return (
     <Shell title="Payment ledger">
       <p className="text-sm text-muted mb-4">
-        Immutable-style ledger mock: charges, refunds, and connect payouts with
+        Immutable-style ledger: charges, refunds, and connect payouts with
         reconciliation flag.
       </p>
       <div className="mb-6 flex flex-wrap items-center gap-4 text-sm">

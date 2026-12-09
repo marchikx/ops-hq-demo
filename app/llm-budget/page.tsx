@@ -17,7 +17,7 @@ export default function LlmBudgetPage() {
     <Shell title="LLM spend gate">
       <p className="text-sm text-muted mb-6">
         Daily ceiling guard before vendor calls — same contract as a production
-        cost gate, exercised on seed spend.
+        cost gate.
       </p>
       <div className="grid gap-4 sm:grid-cols-3 mb-8">
         <div className="rounded-lg border border-border bg-panel p-4">
@@ -51,7 +51,7 @@ export default function LlmBudgetPage() {
         <span className="text-muted">Top model: {topModelBySpend()}</span>
         <Badge status={b.lastGateDecision} />
       </div>
-      <h2 className="text-sm font-medium mb-3">Gate probes (mock)</h2>
+      <h2 className="text-sm font-medium mb-3">Gate probes</h2>
       <ul className="text-sm font-mono space-y-2 mb-10 text-muted">
         <li>
           assertLlmAllowed(1.25) →{" "}
