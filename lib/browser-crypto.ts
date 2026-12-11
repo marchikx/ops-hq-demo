@@ -1,5 +1,5 @@
 /**
- * Browser shim for Node `crypto` APIs used by portfolio libs in the client demo.
+ * Browser shim for the Node `crypto` APIs the three libraries use in the client bundle.
  */
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 import { createHmac as browserCreateHmac } from "crypto-browserify";

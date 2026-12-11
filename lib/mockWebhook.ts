@@ -1,5 +1,5 @@
 /**
- * Thin mock of a webhook outbox / relay — portfolio pattern only, no live I/O.
+ * In-browser model of a webhook outbox / relay; it makes no network calls.
  */
 import type { Delivery, DeliveryStatus } from "./types";
 import { loadSeed } from "./seed";

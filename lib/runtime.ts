@@ -1,5 +1,5 @@
 /**
- * Wires portfolio libraries into the browser demo (in-memory).
+ * Wires the three libraries into the browser console (in-memory).
  * Import graph: webhook-relay · stripe-payments-ledger · llm-guardrails
  */
 import { OutboxStore, processOnce } from "webhook-relay";

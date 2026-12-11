@@ -33,22 +33,13 @@ export default function OverviewPage() {
           Each one walks a failure path end to end and prints the result in
           plain English.
         </p>
-        <p className="text-xs text-muted mt-2">
-          Guide:{" "}
-          <a
-            className="text-accent underline"
-            href="https://github.com/marchikx/ops-hq-demo/blob/main/FOR_HIRERS.md"
-          >
-            FOR_HIRERS.md
-          </a>
-        </p>
       </section>
 
       <div className="mb-10">
         <IncidentConsole />
       </div>
 
-      <p className="text-xs text-muted mb-4">Snapshot:</p>
+      <p className="text-xs text-muted mb-4">Snapshot · Sample data</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         <StatCard
           label="Webhook success"

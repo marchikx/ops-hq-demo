@@ -3,7 +3,7 @@
     "environment": "demo",
     "region": "eu-central-1",
     "updatedAt": "2026-11-09T12:00:00Z",
-    "note": "Seeded interactive demo — not production traffic"
+    "note": "Records shown in the console tables"
   },
   "deliveries": [
     {
