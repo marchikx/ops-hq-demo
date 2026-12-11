@@ -3,6 +3,8 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
+const basePath = process.env.GITHUB_PAGES === "true" ? "/ops-hq-demo" : "";
+
 const siteUrl =
   process.env.GITHUB_PAGES === "true"
     ? "https://marchikx.github.io/ops-hq-demo"
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml" }],
   },
 };
 
