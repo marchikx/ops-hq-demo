@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "verify": "vitest run && tsc --noEmit",
+    "verify": "tsc --noEmit && vitest run",
     "lint": "next lint",
     "test:e2e": "playwright test",
     "test:e2e:live": "cross-env PLAYWRIGHT_BASE_URL=https://marchikx.github.io/ops-hq-demo/ playwright test"
