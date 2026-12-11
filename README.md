@@ -14,10 +14,10 @@ A browser console that runs three failure paths end to end and prints what happe
 
 ![Overview with the three buttons](./docs/screenshots/overview.png)
 
-## What is real and what is sample data
+## Where the data comes from
 
-- **Real:** the three buttons. They import the libraries above and run them in your browser, including signature checks.
-- **Sample data:** the four figures under the console and the Deliveries, Payments and LLM budget tables. They are fixed values from [`data/seed.json`](./data/seed.json), there is no backend. Every page carries a "Sample data" label.
+- **Buttons:** they import the libraries above and run them in your browser, including signature checks.
+- **Figures and tables:** read from [`data/seed.json`](./data/seed.json). There is no backend.
 
 ## Run it
 
@@ -35,7 +35,7 @@ The Playwright test presses all three buttons and checks the status and the resu
 
 - `components/IncidentConsole.tsx`: the three buttons and the result panel
 - `lib/runtime.ts`: wires the three libraries for the browser
-- `lib/mock*.ts`, `data/seed.json`: read-only sample data for the tables
+- `lib/mock*.ts`, `data/seed.json`: read-only data for the tables
 - `e2e/incident.spec.ts`: the end-to-end test
 
 MIT. Questions and bug reports: [open an issue](https://github.com/marchikx/ops-hq-demo/issues).

@@ -38,11 +38,6 @@ export default function OverviewPage() {
       <div className="mb-10">
         <IncidentConsole />
       </div>
-
-      <p className="text-xs text-muted mb-4">
-        Sample data: the figures below and the three tables are fixed values
-        from <code className="font-mono">data/seed.json</code>, not a live system.
-      </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         <StatCard
           label="Webhook success"

@@ -20,13 +20,6 @@ export function Shell({
             <Link href="/" className="whitespace-nowrap font-semibold tracking-tight text-accent">
               Ops HQ Demo
             </Link>
-            <span
-              data-testid="sample-data-label"
-              title="Tables and figures come from data/seed.json, not a live system"
-              className="whitespace-nowrap rounded border border-border px-2 py-0.5 text-[11px] uppercase tracking-wider text-muted"
-            >
-              Sample data
-            </span>
           </div>
           <NavLinks />
         </div>
