@@ -1,24 +1,30 @@
-import Link from "next/link";
 import { Shell } from "@/components/Shell";
-import { StatCard } from "@/components/StatCard";
 import { IncidentConsole } from "@/components/IncidentConsole";
-import { loadSeed } from "@/lib/seed";
-import { computeSuccessRate } from "@/lib/mockWebhook";
-import {
-  pendingExposureCents,
-  formatMoney,
-  isLedgerReconciled,
-} from "@/lib/mockPayments";
-import { remainingBudgetUsd, utilizationRatio } from "@/lib/mockLlm";
+
+const REPO = "https://github.com/marchikx";
+
+const paths = [
+  {
+    button: "1. Fail a webhook",
+    lib: "webhook-relay",
+    runs: "Queues a signed delivery in the outbox, the worker posts it to a receiver that always answers 503, backs off between attempts and stops after five.",
+    ends: "The delivery is marked dead and parked for a person to replay, not dropped.",
+  },
+  {
+    button: "2. Accept a payment",
+    lib: "stripe-payments-ledger",
+    runs: "Signs a payment_intent.succeeded event with a webhook secret, verifies the signature, answers 202 and queues the work.",
+    ends: "A separate worker step applies the payment; a repeat of the same event id is not applied twice.",
+  },
+  {
+    button: "3. Block an LLM call",
+    lib: "llm-guardrails",
+    runs: "Asks the gate for an expensive model call when today's spend is already near the daily cap, then for a model the price table does not know.",
+    ends: "Both calls are refused before any spend is recorded.",
+  },
+];
 
 export default function OverviewPage() {
-  const seed = loadSeed();
-  const kpis = seed.overviewKpis;
-  const successPct = (computeSuccessRate() * 100).toFixed(1);
-  const pendingUsd = seed.payments.find(
-    (p) => p.status === "pending" && p.currency === "USD",
-  );
-
   return (
     <Shell>
       <section className="mb-10 animate-rise">
@@ -35,61 +41,32 @@ export default function OverviewPage() {
         </p>
       </section>
 
-      <div className="mb-10">
+      <div className="mb-12">
         <IncidentConsole />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
-        <StatCard
-          label="Webhook success"
-          value={`${successPct}%`}
-          hint={kpis.openIncidents > 0 ? `${kpis.openIncidents} incident open` : "Healthy"}
-          ok={kpis.webhookSuccessRate >= 0.9 && kpis.openIncidents === 0}
-        />
-        <StatCard
-          label="Ledger"
-          value={isLedgerReconciled() ? "Reconciled" : "Drift"}
-          hint="Ledger view"
-          ok={isLedgerReconciled()}
-        />
-        <StatCard
-          label="LLM budget left"
-          value={`$${remainingBudgetUsd().toFixed(2)}`}
-          hint={`${(utilizationRatio() * 100).toFixed(0)}% of daily ceiling`}
-          ok={kpis.llmUnderBudget}
-        />
-        <StatCard
-          label="Pending charges"
-          value={
-            pendingUsd
-              ? formatMoney(pendingExposureCents(), "USD")
-              : formatMoney(0, "USD")
-          }
-          hint="Unsettled USD exposure"
-        />
-      </div>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        <Link
-          href="/deliveries"
-          className="group rounded-lg border border-border bg-panel/70 p-5 hover:border-accent/40 transition-colors"
-        >
-          <h2 className="font-medium mb-2 group-hover:text-accent">Deliveries table</h2>
-          <p className="text-sm text-muted">Queue rows with retries and dead-letter.</p>
-        </Link>
-        <Link
-          href="/payments"
-          className="group rounded-lg border border-border bg-panel/70 p-5 hover:border-accent/40 transition-colors"
-        >
-          <h2 className="font-medium mb-2 group-hover:text-accent">Payments table</h2>
-          <p className="text-sm text-muted">Charges, refunds and payouts.</p>
-        </Link>
-        <Link
-          href="/llm-budget"
-          className="group rounded-lg border border-border bg-panel/70 p-5 hover:border-accent/40 transition-colors"
-        >
-          <h2 className="font-medium mb-2 group-hover:text-accent">Budget table</h2>
-          <p className="text-sm text-muted">Daily spend against the ceiling.</p>
-        </Link>
+      <section aria-labelledby="what-runs" className="mb-4">
+        <h2 id="what-runs" className="text-lg font-semibold tracking-tight mb-4">
+          What each button runs
+        </h2>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {paths.map((p) => (
+            <li
+              key={p.lib}
+              className="rounded-lg border border-border bg-panel/70 p-5 flex flex-col gap-3"
+            >
+              <p className="text-sm font-medium">{p.button}</p>
+              <p className="text-sm text-muted">{p.runs}</p>
+              <p className="text-sm">{p.ends}</p>
+              <a
+                className="mt-auto text-sm text-accent underline underline-offset-4 hover:text-accent-dim"
+                href={`${REPO}/${p.lib}`}
+              >
+                {p.lib} on GitHub
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
     </Shell>
   );

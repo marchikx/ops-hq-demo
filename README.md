@@ -4,7 +4,7 @@
 
 **Live:** https://marchikx.github.io/ops-hq-demo/
 
-A browser console that runs three failure paths end to end and prints what happened in plain English. Nothing is stubbed in the buttons: each one calls the library code, pinned to its `v1.0.0` tag in `package.json`.
+A browser console that runs three failure paths end to end and prints what happened in plain English. Each button calls the library code itself, pinned to its `v1.0.0` tag in `package.json`.
 
 | Button | What runs | What you see |
 |---|---|---|
@@ -14,15 +14,14 @@ A browser console that runs three failure paths end to end and prints what happe
 
 ![Overview with the three buttons](./docs/screenshots/overview.png)
 
-## Where the data comes from
+## What runs where
 
-- **Buttons:** they import the libraries above and run them in your browser, including signature checks.
-- **Figures and tables:** read from [`data/seed.json`](./data/seed.json). There is no backend.
+Everything runs in your browser: the libraries are bundled into the page, there is no backend and no network call. The receiver in button 1 is a stand-in that always answers 503.
 
 ## Run it
 
 ```bash
-npm install
+npm ci
 npm run dev             # http://localhost:3000
 npm run verify          # unit tests and typecheck
 npm run test:e2e        # Playwright, against a local build
@@ -35,7 +34,6 @@ The Playwright test presses all three buttons and checks the status and the resu
 
 - `components/IncidentConsole.tsx`: the three buttons and the result panel
 - `lib/runtime.ts`: wires the three libraries for the browser
-- `lib/mock*.ts`, `data/seed.json`: read-only data for the tables
 - `e2e/incident.spec.ts`: the end-to-end test
 
 MIT. Questions and bug reports: [open an issue](https://github.com/marchikx/ops-hq-demo/issues).

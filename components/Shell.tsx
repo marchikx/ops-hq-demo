@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { NavLinks } from "@/components/NavLinks";
 
 export function Shell({
   children,
@@ -21,7 +20,12 @@ export function Shell({
               Ops HQ Demo
             </Link>
           </div>
-          <NavLinks />
+          <a
+            href="https://github.com/marchikx/ops-hq-demo"
+            className="text-sm text-muted hover:text-[var(--color-text)] transition-colors"
+          >
+            Source on GitHub
+          </a>
         </div>
       </header>
       <main className="relative flex-1 mx-auto w-full max-w-5xl px-4 py-8 animate-fade-in">
