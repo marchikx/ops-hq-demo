@@ -23,7 +23,7 @@ export default function OverviewPage() {
     <Shell>
       <section className="mb-10 animate-rise">
         <p className="text-xs uppercase tracking-[0.22em] text-accent mb-3">
-          Andrii Marchuk · live failure console
+          Andrii Marchuk · failure console
         </p>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight max-w-2xl leading-tight">
           Press a button. Watch a failure that usually costs money.
@@ -39,7 +39,10 @@ export default function OverviewPage() {
         <IncidentConsole />
       </div>
 
-      <p className="text-xs text-muted mb-4">Snapshot · Sample data</p>
+      <p className="text-xs text-muted mb-4">
+        Sample data: the figures below and the three tables are fixed values
+        from <code className="font-mono">data/seed.json</code>, not a live system.
+      </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         <StatCard
           label="Webhook success"

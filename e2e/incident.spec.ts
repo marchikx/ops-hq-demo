@@ -4,6 +4,9 @@ test.describe("incident console", () => {
   test("human outcomes for webhook, payment, LLM", async ({ page }) => {
     await page.goto("./");
     await expect(page.getByTestId("incident-console")).toBeVisible();
+    await expect(page.getByTestId("sample-data-label")).toHaveText(
+      /sample data/i,
+    );
 
     await page.getByTestId("btn-webhook").click();
     await expect(page.getByTestId("delivery-status")).toHaveText(/dead/, {

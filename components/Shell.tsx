@@ -15,10 +15,19 @@ export function Shell({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(20,184,166,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(56,189,248,0.06),_transparent_45%)]"
       />
       <header className="relative border-b border-border bg-surface/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="font-semibold tracking-tight text-accent">
-            Ops HQ Demo
-          </Link>
+        <div className="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="flex shrink-0 items-center gap-3">
+            <Link href="/" className="whitespace-nowrap font-semibold tracking-tight text-accent">
+              Ops HQ Demo
+            </Link>
+            <span
+              data-testid="sample-data-label"
+              title="Tables and figures come from data/seed.json, not a live system"
+              className="whitespace-nowrap rounded border border-border px-2 py-0.5 text-[11px] uppercase tracking-wider text-muted"
+            >
+              Sample data
+            </span>
+          </div>
           <NavLinks />
         </div>
       </header>
