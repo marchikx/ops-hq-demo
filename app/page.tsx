@@ -15,7 +15,7 @@ const paths = [
   {
     button: "2. Accept a payment",
     lib: "stripe-payments-ledger",
-    runs: "Signs a payment_intent.succeeded event with a webhook secret, verifies the signature, answers 202 and queues the work.",
+    runs: "Signs a payment_intent.succeeded event, verifies the signature, answers 202 and queues the work; then Stripe’s retry of the same event arrives.",
     ends: "A separate worker step applies the payment; a repeat of the same event id is not applied twice.",
     test: "tests/postgresPaymentStore.integration.test.ts",
     testName: "the same event delivered 5 times at once gets one work item",

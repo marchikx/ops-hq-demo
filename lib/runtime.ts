@@ -4,9 +4,8 @@
  */
 import { OutboxStore, processOnce } from "webhook-relay";
 import {
-  createEventLedger,
-  createPaymentStateMachine,
-  createWebhookHandler,
+  createDurableWebhookHandler,
+  createMemoryPaymentStore,
   signStripePayload,
 } from "stripe-payments-ledger";
 import {
@@ -34,9 +33,9 @@ function log(message: string): IncidentLog {
 
 export function createIncidentRuntime() {
   const outbox = new OutboxStore();
-  const ledger = createEventLedger();
-  const stateMachine = createPaymentStateMachine();
-  const handler = createWebhookHandler(ledger, stateMachine);
+  // The durable handler is the one meant for production; with the Postgres store the queue survives
+  // restarts. The browser has no database, so it gets the memory store with the same contract.
+  const handler = createDurableWebhookHandler(createMemoryPaymentStore());
   const stripeSecret = "demo_whsec_ops_hq";
   const costStore = new InMemoryCostStore();
   // Seed near-cap spend so deny path is visible on expensive models
@@ -44,8 +43,6 @@ export function createIncidentRuntime() {
 
   return {
     outbox,
-    ledger,
-    stateMachine,
     handler,
     costStore,
     stripeSecret,
@@ -115,16 +112,21 @@ export function createIncidentRuntime() {
       });
       const ts = Math.floor(Date.now() / 1000);
       const sig = signStripePayload(body, stripeSecret, ts);
-      const ack = handler.handleStripeWebhook(body, sig, stripeSecret);
+      const ack = await handler.handleStripeWebhook(body, sig, stripeSecret);
       logs.push(
         log(
           `Stripe handleStripeWebhook → ${ack.status} workId=${ack.workId} duplicate=${ack.duplicate}`,
         ),
       );
-      const work = handler.processWork(ack.workId);
+      // Stripe retries when it misses the 202; the same event id must not become a second work item.
+      const again = await handler.handleStripeWebhook(body, sig, stripeSecret);
+      logs.push(log(`Same event sent again → ${again.status} duplicate=${again.duplicate}`));
+      const drained = await handler.drainPending();
+      const work = drained.find((r) => r.workId === ack.workId);
+      if (!work) throw new Error("accepted payment was not applied");
       logs.push(
         log(
-          `processWork → ${work.outcome} state=${work.state} paymentId=${work.paymentId}`,
+          `drainPending → ${drained.length} item applied: ${work.outcome} state=${work.state} paymentId=${work.paymentId}`,
         ),
       );
       return {
